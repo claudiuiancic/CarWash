@@ -200,7 +200,7 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      margin-top: 12px;
+      margin-top: -4px;
     }
 
     .location-label {
@@ -220,7 +220,7 @@
     }
 
     .gauge-wrap {
-      width: 360px;
+      width: 300px;
       max-width: 100%;
       margin: 6px auto 4px;
     }
@@ -231,21 +231,30 @@
       display: block;
     }
 
-    .gauge-fill {
-      stroke: var(--accent-light);
-      stroke-width: 22;
-      stroke-linecap: butt;
-      stroke-dasharray: 248.19;
-      stroke-dashoffset: 248.19;
-      transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+    .gauge text {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .gauge-scale {
+      font-size: 9.5px;
+      font-weight: 500;
+      fill: #6b6b80;
+    }
+
+    .gauge-needle {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
     }
 
     .score-text {
-      font-size: 44.2px;
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-      fill: var(--accent-light);
-      transition: fill 0.4s ease;
+      font-size: 30px;
+      font-weight: 600;
+      fill: var(--text);
+    }
+
+    .score-unit {
+      font-size: 13px;
+      fill: var(--muted);
     }
 
     .verdict-row {
@@ -301,62 +310,157 @@
     }
 
     /* ===== Forecast ===== */
-    .forecast-head {
-      display: grid;
-      grid-template-columns: 1.15fr 0.65fr 0.7fr 0.9fr 1fr;
-      gap: 10px;
-      padding: 0 8px 8px;
-      margin-bottom: 4px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-    }
-
-    .forecast-head .head-icon {
+    .best {
       display: flex;
       align-items: center;
-      justify-content: center;
-    }
-
-    .forecast-head .head-rain {
-      grid-column: 2 / 4;
-    }
-
-    .forecast-head svg {
-      display: block;
-      width: 22.5px;
-      height: 22.5px;
-      color: #fff;
-    }
-
-    .forecast-list {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .day-row {
-      display: grid;
-      grid-template-columns: 1.15fr 0.65fr 0.7fr 0.9fr 1fr;
-      align-items: center;
       gap: 10px;
-      font-size: 0.88rem;
-      padding: 9px 8px;
-      border-radius: 10px;
-      transition: background 0.2s;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 0.86rem;
+      line-height: 1.35;
     }
 
-    .day-row:hover {
-      background: var(--surface-2);
+    .best svg {
+      flex-shrink: 0;
+      color: var(--good);
     }
 
-    .day-name {
+    .best.none {
+      background: rgba(239, 68, 68, 0.08);
+      border-color: rgba(239, 68, 68, 0.25);
+    }
+
+    .best.none svg {
+      color: var(--bad);
+    }
+
+    .best b {
       font-weight: 600;
     }
 
-    .mm-cell,
-    .temp-cell {
-      text-align: right;
+    .best small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    .forecast-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .day-tile {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 2px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-tile.is-best {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.14), rgba(16, 185, 129, 0.02));
+    }
+
+    .day-badge {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--good);
+      color: #062b1f;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       white-space: nowrap;
+    }
+
+    .day-short {
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .day-tile .wx {
+      width: 28px;
+      height: 28px;
+    }
+
+    .day-temp {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .day-temp i {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .day-rain {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .day-rain.high {
+      color: #38bdf8;
+    }
+
+    .day-wind {
+      font-size: 0.66rem;
+      color: #5d5d70;
+      white-space: nowrap;
+    }
+
+    .day-wind.strong {
+      color: var(--bad);
+    }
+
+    .day-meter {
+      width: 70%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .day-meter div {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Telefoane înguste: plăcuțe mai compacte, temperaturile una sub alta */
+    @media (max-width: 400px) {
+      .forecast-strip {
+        gap: 5px;
+      }
+
+      .day-temp {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1.15;
+      }
+
+      .day-wind {
+        font-size: 0.6rem;
+      }
     }
 
     .mono {

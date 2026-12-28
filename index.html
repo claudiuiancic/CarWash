@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div class="app">
@@ -46,18 +46,7 @@
     <div id="resultContainer" class="hidden">
       <div class="card">
         <div class="gauge-wrap">
-          <svg class="gauge" viewBox="0 0 200 112" aria-hidden="true">
-            <!-- Inel subțire de praguri: roșu 0–45, chihlimbar 45–75, verde 75–100 -->
-            <path d="M 15.96 111.52 A 87 87 0 0 1 84.15 3.46" fill="none" stroke="#ef4444" stroke-width="3.5"/>
-            <path d="M 84.15 3.46 A 87 87 0 0 1 169.02 36.04" fill="none" stroke="#f59e0b" stroke-width="3.5"/>
-            <path d="M 169.02 36.04 A 87 87 0 0 1 184.04 111.52" fill="none" stroke="#10b981" stroke-width="3.5"/>
-            <!-- Șină întunecată -->
-            <path d="M 30.45 107.64 A 72 72 0 1 1 169.55 107.64" fill="none" stroke="#26262e" stroke-width="22"/>
-            <!-- Arcul cu valoarea scorului -->
-            <path id="gaugeFill" class="gauge-fill" fill="none" d="M 30.45 107.64 A 72 72 0 1 1 169.55 107.64"/>
-            <!-- Scorul, centrat în arc -->
-            <text id="scoreText" class="score-text" x="100" y="100" text-anchor="middle"><tspan id="scoreValue">0</tspan><tspan dx="8">%</tspan></text>
-          </svg>
+          <svg id="gauge" class="gauge" viewBox="0 -4 200 160" aria-hidden="true"></svg>
           <div class="gauge-meta">
             <div class="location-label" id="locationName">Locație</div>
             <span class="updated mono" id="updatedAt">Acum</span>
@@ -75,31 +64,12 @@
       </div>
 
       <div class="card" style="margin-top: 16px;">
-        <div class="forecast-head">
-          <span></span>
-          <span class="head-icon head-rain" id="rainHead" title="Ploaie">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-            </svg>
-          </span>
-          <span class="head-icon" id="tempHead" title="Temperatură">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/>
-            </svg>
-          </span>
-          <span class="head-icon" id="windHead" title="Vânt">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
-              <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
-              <path d="m12.6 19.4A2 2 0 1 0 14 16H2"/>
-            </svg>
-          </span>
-        </div>
-        <div class="forecast-list" id="forecastList"></div>
+        <div id="bestDay"></div>
+        <div class="forecast-strip" id="forecastList"></div>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
